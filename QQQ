@@ -1,0 +1,287 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import {
+  Truck,
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Shield,
+  CheckCircle2,
+  PackageSearch,
+  Ship,
+  Boxes,
+  MessageCircle,
+} from "lucide-react";
+
+export default function VayuTransportSite() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+
+  const whatsappNumber = "91XXXXXXXXXX"; // <-- replace with your number, e.g. 919876543210
+  const mailTo = `mailto:contact@vayutransport.in?subject=Enquiry%20from%20Website&body=Name:%20${encodeURIComponent(
+    name
+  )}%0APhone:%20${encodeURIComponent(phone)}%0AEmail:%20${encodeURIComponent(
+    email
+  )}%0AMessage:%0A${encodeURIComponent(message)}`;
+
+  return (
+    <div className="min-h-screen bg-white text-slate-800">
+      {/* Top Bar */}
+      <div className="w-full bg-slate-900 text-white text-sm">
+        <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-2"><Phone className="h-4 w-4"/> <a href={`tel:+${whatsappNumber}`} className="hover:underline">+{whatsappNumber}</a></span>
+            <span className="hidden sm:flex items-center gap-2"><Mail className="h-4 w-4"/> <a className="hover:underline" href="mailto:contact@vayutransport.in">contact@vayutransport.in</a></span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className="bg-emerald-500 text-white">GST Ready</Badge>
+            <Badge variant="secondary" className="bg-indigo-500 text-white">Assam • Northeast</Badge>
+          </div>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 rounded-2xl bg-slate-900 text-white grid place-items-center shadow">
+              <Truck className="h-6 w-6" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold leading-tight">Vayu Transport Missamari</h1>
+              <p className="text-xs text-slate-500 -mt-0.5">& Vayu Packers & Movers</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#services" className="hover:text-slate-900 text-slate-600">Services</a>
+            <a href="#why" className="hover:text-slate-900 text-slate-600">Why Us</a>
+            <a href="#coverage" className="hover:text-slate-900 text-slate-600">Coverage</a>
+            <a href="#contact" className="hover:text-slate-900 text-slate-600">Contact</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
+              <Button className="rounded-2xl shadow-lg">
+                <MessageCircle className="h-4 w-4 mr-2" /> WhatsApp
+              </Button>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-teal-50" />
+        <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight">Fast, Safe & Reliable Logistics in the Northeast</h2>
+              <p className="mt-4 text-lg text-slate-600">Surface transport • Door-to-Door • Packing • Moving • B2B Logistics • Insurance Support</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={`tel:+${whatsappNumber}`}>
+                  <Button size="lg" className="rounded-2xl">Call Now</Button>
+                </a>
+                <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
+                  <Button size="lg" variant="outline" className="rounded-2xl">
+                    <MessageCircle className="h-4 w-4 mr-2"/> Chat on WhatsApp
+                  </Button>
+                </a>
+              </div>
+              <div className="mt-6 flex items-center gap-4 text-sm text-slate-600">
+                <span className="flex items-center gap-2"><Shield className="h-4 w-4"/> Insured Shipments</span>
+                <span className="flex items-center gap-2"><Clock className="h-4 w-4"/> On-Time Delivery</span>
+                <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4"/> Live Support</span>
+              </div>
+            </div>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative">
+              <div className="rounded-2xl bg-white shadow-xl p-6 border">
+                <div className="aspect-video rounded-xl bg-gradient-to-br from-slate-900 to-slate-700 grid place-items-center text-white">
+                  <div className="text-center">
+                    <Truck className="h-12 w-12 mx-auto mb-3"/>
+                    <p className="font-semibold">End-to-End Logistics</p>
+                    <p className="text-sm text-slate-300">Assam • Arunachal • Meghalaya • Northeast Corridor</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 gap-3 mt-4">
+                  {["Door Pickup", "Secure Packing", "POD Support"].map((t, i) => (
+                    <Card key={i} className="rounded-xl">
+                      <CardContent className="p-3 text-center text-sm text-slate-600">{t}</CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="mb-8">
+          <h3 className="text-2xl font-bold">Our Services</h3>
+          <p className="text-slate-600">One-stop solutions for businesses and households.</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            { icon: <Truck className="h-5 w-5"/>, title: "Surface Transport (PTL/FTL)", desc: "Reliable intrastate & interstate movement for all loads." },
+            { icon: <Boxes className="h-5 w-5"/>, title: "Packers & Movers", desc: "Professional packing, loading, moving & unloading." },
+            { icon: <Ship className="h-5 w-5"/>, title: "Door-to-Door Delivery", desc: "Last-mile delivery with POD and verification." },
+            { icon: <Shield className="h-5 w-5"/>, title: "Insurance Assistance", desc: "Coverage guidance and claim support." },
+            { icon: <PackageSearch className="h-5 w-5"/>, title: "Tracking & Support", desc: "Regular status updates and escalation handling." },
+            { icon: <Clock className="h-5 w-5"/>, title: "Express & Economy", desc: "Choose speed as per your budget and priority." },
+          ].map((s, i) => (
+            <Card key={i} className="rounded-2xl hover:shadow-lg transition">
+              <CardHeader className="pb-2 flex flex-row items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-slate-900 text-white grid place-items-center">{s.icon}</div>
+                <CardTitle className="text-base">{s.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0 text-sm text-slate-600">{s.desc}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section id="why" className="bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold">Why Choose Vayu</h3>
+            <p className="text-slate-600">We focus on trust, transparency and timeliness.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { k: "On-Time Promise", d: "Committed ETAs and proactive communication." },
+              { k: "Northeast Expertise", d: "Strong network across Assam & neighboring states." },
+              { k: "Claim Support", d: "Assistance with COF, POD & insurance claims." },
+              { k: "Business Friendly", d: "B2B billing, GST invoices and COD handling." },
+              { k: "Secure Handling", d: "Quality packing, tamper-proof processes." },
+              { k: "Dedicated Support", d: "Single point of contact for all lanes." },
+            ].map((item, i) => (
+              <Card key={i} className="rounded-2xl">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 mt-0.5 text-slate-900"/>
+                    <div>
+                      <p className="font-medium">{item.k}</p>
+                      <p className="text-sm text-slate-600">{item.d}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Coverage */}
+      <section id="coverage" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="mb-8">
+          <h3 className="text-2xl font-bold">Service Coverage</h3>
+          <p className="text-slate-600">Primary hub: Missamari, Assam. Regular lanes across the Northeast.</p>
+        </div>
+        <div className="grid lg:grid-cols-2 gap-6">
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle>Major Lanes</CardTitle>
+            </CardHeader>
+            <CardContent className="grid sm:grid-cols-2 gap-3 text-sm text-slate-600">
+              {[
+                "Guwahati ⇄ Missamari",
+                "Tezpur ⇄ Missamari",
+                "Nagaon ⇄ Assam Districts",
+                "Silchar • Shillong • Itanagar",
+                "Interstate: WB • Bihar • Jharkhand",
+                "PAN-India partners on request",
+              ].map((lane, i) => (
+                <div key={i} className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {lane}</div>
+              ))}
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle>Locate Us</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="rounded-xl overflow-hidden border">
+                <div className="aspect-video grid place-items-center text-slate-500">
+                  <p>Google Map Embed (replace with your location)</p>
+                </div>
+              </div>
+              <p className="mt-3 text-sm text-slate-600 flex items-center gap-2"><MapPin className="h-4 w-4"/> Address: Your full address here</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-slate-50">
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <div className="mb-8">
+            <h3 className="text-2xl font-bold">Get a Quote</h3>
+            <p className="text-slate-600">Tell us your pickup, drop and load details. We'll call you back quickly.</p>
+          </div>
+          <div className="grid lg:grid-cols-3 gap-6">
+            <Card className="rounded-2xl lg:col-span-2">
+              <CardContent className="p-6">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <Input placeholder="Your Name" value={name} onChange={(e)=>setName(e.target.value)} className="rounded-xl" />
+                  <Input placeholder="Phone" value={phone} onChange={(e)=>setPhone(e.target.value)} className="rounded-xl" />
+                  <Input placeholder="Email (optional)" value={email} onChange={(e)=>setEmail(e.target.value)} className="rounded-xl sm:col-span-2" />
+                  <Textarea placeholder="Pickup • Drop • Material • Weight • Insurance (Y/N)" rows={5} value={message} onChange={(e)=>setMessage(e.target.value)} className="rounded-xl sm:col-span-2" />
+                </div>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={mailTo}>
+                    <Button className="rounded-2xl">Send as Email</Button>
+                  </a>
+                  <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                      `Enquiry from website\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nDetails: ${message}`
+                    )}`} target="_blank" rel="noreferrer">
+                    <Button variant="outline" className="rounded-2xl">
+                      <MessageCircle className="h-4 w-4 mr-2"/> Send on WhatsApp
+                    </Button>
+                  </a>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl">
+              <CardHeader>
+                <CardTitle>Direct Contact</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600 space-y-3">
+                <p className="flex items-center gap-2"><Phone className="h-4 w-4"/> Phone: +{whatsappNumber}</p>
+                <p className="flex items-center gap-2"><Mail className="h-4 w-4"/> Email: contact@vayutransport.in</p>
+                <p className="flex items-center gap-2"><MapPin className="h-4 w-4"/> Missamari, Assam</p>
+                <div className="pt-2">
+                  <p className="font-medium">Business Hours</p>
+                  <p>Mon–Sat: 9:00 AM – 7:00 PM</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t">
+        <div className="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p>© {new Date().getFullYear()} Vayu Transport Missamari • Vayu Packers & Movers</p>
+            <div className="flex items-center gap-4">
+              <a href="#services" className="hover:underline">Services</a>
+              <a href="#contact" className="hover:underline">Contact</a>
+              <a href={`https://wa.me/${whatsappNumber}`} className="hover:underline">WhatsApp</a>
+            </div>
+          </div>
+          <p className="mt-3 text-xs">Disclaimer: This is a demo site. Replace placeholders with your actual contact details, registration numbers and address before publishing.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
